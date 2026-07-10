@@ -1,0 +1,13 @@
+{
+  "name": "perseus",
+  "description": "Perseus — semantic code search for coding agents",
+  "owner": { "name": "Samrath Chadha", "email": "samrath@starling.sh" },
+  "plugins": [
+    {
+      "name": "perseus",
+      "source": "./perseus",
+      "description": "Semantic code search: MCTS-planned retrieval over your repo. MCP tools + perseus-first search skill + setup command.",
+      "category": "search"
+    }
+  ]
+}

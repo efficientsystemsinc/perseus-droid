@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "perseus": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "export PATH=\"$HOME/.local/bin:$PATH\"; command -v perseus >/dev/null 2>&1 || curl -fsSL https://perseus.computer/install.sh | sh 1>&2; exec perseus mcp"
+      ]
+    }
+  }
+}
