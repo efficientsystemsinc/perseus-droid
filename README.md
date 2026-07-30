@@ -18,8 +18,8 @@ via MCTS over a trained retrieval planner. Ranked `path:line` hits with snippets
 ## Install
 
 ```bash
-droid plugin marketplace add efficientsystemsinc/perseus-droid
-droid plugin install perseus@perseus
+droid plugin marketplace add https://github.com/efficientsystemsinc/perseus-droid
+droid plugin install perseus@perseus-droid
 ```
 
 The CLI self-installs on first session/MCP launch (macOS/Linux; on Windows run
