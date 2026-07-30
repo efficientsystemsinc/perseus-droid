@@ -8,11 +8,11 @@ Answer this codebase question using perseus semantic search: $ARGUMENTS
 Run:
 
 ```bash
-perseus query --no-summary --json "<terse noun-phrase form of the question>" | jq '.hits[]'
+perseus query "<terse noun-phrase form of the question>"
 ```
 
 Rephrase the question as a terse noun-phrase first (drop "where/how/what", lead with the rarest
-structural noun — see the perseus-search skill). Read the top hits' files, then answer with
-`path:line` references. If zero hits (exit 1), retry once with a sharper noun or `-k 15`. If the
+structural noun — see the perseus-search skill). The output is ranked `path:line` text with
+snippets — read the top hits' files, then answer with `path:line` references. If zero hits (exit 1), retry once with a sharper noun or `-k 15`. If the
 repo isn't indexed, run `perseus index &` and tell the user. If perseus errors, report the error
 verbatim instead of substituting grep.

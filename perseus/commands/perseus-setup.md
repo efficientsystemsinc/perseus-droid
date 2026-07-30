@@ -12,8 +12,9 @@ Set up perseus semantic code search in this repo, end to end. Do each step, veri
    to device-code login in headless sessions — show the user the code/URL and wait).
 3. Index the repo: run `perseus index` in the background and report progress. If the repo is
    already indexed, skip.
-4. Verify with one real query: `perseus query --no-summary --files-only "main entrypoint"` and
+4. Verify with one real query: `perseus query --files-only "main entrypoint"` and
    show the top hits.
-5. Suggest `perseus hooks install` so the index refreshes automatically after commits.
+5. Suggest `perseus watch` so the index stays fresh while editing (or `perseus hooks install`
+   to refresh after commits).
 
 If any step fails, report the exact error — do not silently fall back to grep-based search.

@@ -1,7 +1,7 @@
 {
   "name": "perseus",
   "description": "Semantic code search for your repo — query by meaning, trace impact, research flows. Wires the perseus MCP tools and a perseus-first search skill into Droid.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": { "name": "Samrath Chadha", "email": "samrath@starling.sh" },
   "homepage": "https://perseus.computer",
   "repository": "https://github.com/efficientsystemsinc/perseus-droid",

@@ -20,19 +20,22 @@ loaded, call them directly. Otherwise the same verbs are on the CLI:
 ## The command (agent mode)
 
 ```bash
-perseus query --no-summary --json "auth enforcement on the query route" | jq '.hits[]'
+perseus query "auth enforcement on the query route"
 ```
 
-- `--no-summary` → ranked locations only (skips prose). `--json` → clean JSON on stdout (status
-  on stderr), so piping to `jq` works. Read `.hits[]`: each has `path`, `line_start`, `line_end`,
-  `score`, `snippet`. Read the top few, then act.
+- Default output is ranked `path:line` text with snippets — read it directly, no parsing
+  needed. Read the top few hits, then act.
 - `--files-only` → bare `path:line` per hit, pipe straight into your next tool.
+- `--answer` → also explain the mechanism from the retrieved code (default is locations only).
+- `--json` → structured output, only when a tool downstream needs to parse it.
 - Exit code is **1 when zero hits** (branch on it), 0 otherwise.
 - `-k 15` widens the candidate set if the first pass misses.
-- It auto-indexes the current branch/commit on first use. Re-run `perseus index` after large
-  changes if hits look stale.
 - `score` is relative within one query — read down to where it drops off; ignore low hits in an
   unrelated subsystem (that's the planner reaching, not a second home).
+
+**Keep the index fresh:** `perseus index` enrolls a checkout once; `perseus watch` keeps it
+fresh as you edit (queries are retrieval-only — they report a stale/missing index, they don't
+rebuild it). A stale index is the #1 cause of a bad result.
 
 **Repo not indexed yet?** That's the signal to run `perseus index &` once (background it),
 then query — don't fall back to grep for the rest of the session. If perseus is down or
